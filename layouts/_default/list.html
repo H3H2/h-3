@@ -1,0 +1,27 @@
+{{ define "main" }}
+<section class="card">
+  <div class="card-head head-{{ .Params.color | default "ochre" }}">
+    <h1>{{ .Title }}</h1>
+    <a class="btn btn-small" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">→</span> الرئيسية</a>
+  </div>
+  <div class="card-body rows dots-{{ .Params.color | default "ochre" }}">
+    {{ with .Description }}<p class="muted intro">{{ . }}</p>{{ end }}
+    {{ range .Paginator.Pages }}
+    <article class="row-long">
+      <a class="row" href="{{ .RelPermalink }}">
+        <span class="row-title">{{ .Title }}</span>
+        <span class="row-fill" aria-hidden="true"></span>
+        <time class="row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      </a>
+      <p class="row-summary">{{ .Summary | plainify | truncate 180 }}</p>
+    </article>
+    {{ else }}<p class="muted empty">لا شيء هنا بعد.</p>{{ end }}
+    {{ if gt .Paginator.TotalPages 1 }}
+    <nav class="pager" aria-label="الصفحات">
+      {{ with .Paginator.Prev }}<a href="{{ .URL }}">→ الأحدث</a>{{ end }}
+      {{ with .Paginator.Next }}<a href="{{ .URL }}">الأقدم ←</a>{{ end }}
+    </nav>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

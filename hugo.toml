@@ -1,0 +1,55 @@
+baseURL = "https://h-3.pages.dev/"
+locale = "ar"
+defaultContentLanguage = "ar"
+title = "حمد الحسن"
+enableRobotsTXT = true
+enableEmoji = false
+
+[languages]
+  [languages.ar]
+    label = "العربية"
+    direction = "rtl"
+    weight = 1
+
+[params]
+  description = "محاولات ومداولات"
+  author = "حمد الحسن"
+  # أقسام الصفحة الرئيسية بالترتيب (أسماء مجلدات content)
+  homeSections = ["tadwinat", "murajaat"]
+  # التعليقات: ضع هنا رقم التطبيق من Cusdis لتفعيلها، واتركه فارغًا لإخفائها
+  cusdisAppId = ""
+  # النشرة البريدية: ضع هنا اسم حسابك في Buttondown لتفعيل نموذج الاشتراك
+  buttondownUser = ""
+
+[permalinks]
+  [permalinks.page]
+    tadwinat = "/tadwinat/:contentbasename/"
+    murajaat = "/murajaat/:contentbasename/"
+
+[taxonomies]
+  tag = "tags"
+
+[pagination]
+  pagerSize = 20
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.footnote]
+        backlinkHTML = "↩"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[services]
+  [services.rss]
+    limit = 20
+
+[imaging]
+  [imaging.webp]
+    quality = 82
+  [imaging.jpeg]
+    quality = 82

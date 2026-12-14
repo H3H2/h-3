@@ -1,0 +1,19 @@
+{{ $rss := (site.Home.OutputFormats.Get "rss").RelPermalink }}
+<section class="card newsletter" aria-labelledby="nl-title">
+  <div class="card-head head-terracotta"><h2 id="nl-title">النشرة البريدية</h2></div>
+  <div class="card-body">
+    {{ with site.Params.buttondownUser }}
+    <p class="lead">تصلك كل تدوينة جديدة إلى بريدك، بلا إزعاج.</p>
+    <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post" target="_blank">
+      <label for="nl-email">بريدك الإلكتروني</label>
+      <div class="nl-row">
+        <input id="nl-email" type="email" name="email" dir="ltr" placeholder="name@example.com" required autocomplete="email">
+        <button class="btn btn-ochre" type="submit">اشترك</button>
+      </div>
+    </form>
+    <p class="muted small">أو تابع المدونة عبر <a href="{{ $rss }}">RSS</a>.</p>
+    {{ else }}
+    <p class="lead">النشرة البريدية قريبًا. وحتى ذلك الحين، تابع المدونة عبر <a href="{{ $rss }}">RSS</a>.</p>
+    {{ end }}
+  </div>
+</section>

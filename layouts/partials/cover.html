@@ -1,0 +1,14 @@
+{{ with .Params.cover }}
+<figure class="cover">
+  {{ if hasPrefix . "http" }}
+  <img src="{{ . }}" alt="{{ $.Params.coverAlt | default "" }}" loading="eager" decoding="async" onerror="this.closest('figure').remove()">
+  {{ else }}
+  {{ with $.Resources.GetMatch . }}
+  {{ $img := .Resize "1200x webp" }}
+  {{ $small := .Resize "640x webp" }}
+  <img src="{{ $img.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $img.RelPermalink }} 1200w" sizes="(max-width: 700px) 100vw, 760px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.coverAlt | default "" }}" decoding="async">
+  {{ end }}
+  {{ end }}
+  {{ with $.Params.coverCaption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{ end }}

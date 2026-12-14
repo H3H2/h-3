@@ -1,0 +1,14 @@
+{{ with site.Params.cusdisAppId }}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">التعليقات</h2>
+  <p class="muted small">تظهر التعليقات بعد موافقة الكاتب.</p>
+  <div id="cusdis_thread"
+    data-host="https://cusdis.com"
+    data-app-id="{{ . }}"
+    data-page-id="{{ $.File.UniqueID }}"
+    data-page-url="{{ $.Permalink }}"
+    data-page-title="{{ $.Title }}"
+    data-theme="auto"></div>
+  <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+</section>
+{{ end }}

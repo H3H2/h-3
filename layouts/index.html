@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ range site.Params.homeSections }}
+{{ with site.GetPage . }}
+{{ $pages := where .RegularPages "Draft" false }}
+<section class="card" aria-labelledby="sec-{{ .Section }}">
+  <div class="card-head head-{{ .Params.color | default "ochre" }}">
+    <h2 id="sec-{{ .Section }}">{{ .Title }}</h2>
+    <a class="btn btn-small" href="{{ .RelPermalink }}">الكل <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="card-body rows dots-{{ .Params.color | default "ochre" }}">
+    {{ range first 10 $pages }}{{ partial "post-row.html" . }}{{ else }}<p class="muted empty">لا شيء هنا بعد.</p>{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+{{ end }}
