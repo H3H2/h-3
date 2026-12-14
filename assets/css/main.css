@@ -59,7 +59,8 @@ main{display:flex;flex-direction:column;gap:32px}
 .row{display:flex;align-items:baseline;gap:12px;padding:14px 0;text-decoration:none;border-bottom:2px dotted var(--dot,var(--ochre))}
 .dots-olive{--dot:var(--olive)}
 .row-title{font-size:19px;font-weight:700;line-height:1.5}
-.row:hover .row-title{text-decoration:underline;text-decoration-color:var(--dot,var(--ochre));text-decoration-thickness:2px;text-underline-offset:6px}
+.row-title{transition:color .15s ease}
+.row:hover .row-title,.row:focus-visible .row-title{color:var(--date)}
 .row-fill{flex:1 1 24px;min-width:24px}
 .row-date{font-size:14px;color:var(--date);direction:ltr;white-space:nowrap}
 .row-long .row{border-bottom:0;padding-bottom:4px}
@@ -101,7 +102,8 @@ main{display:flex;flex-direction:column;gap:32px}
 .tags{font-size:15px;margin:8px 0 0}
 .tags a{color:var(--muted);text-decoration:none;margin-inline-end:10px}
 .post-nav{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:2px dotted var(--ochre);font-weight:700}
-.post-nav a{text-decoration:none;max-width:48%}
+.post-nav a{text-decoration:none;max-width:48%;transition:color .15s ease}
+.post-nav a:hover{color:var(--date)}
 .post-nav .next{text-align:left}
 .comments{margin-top:28px;padding-top:20px;border-top:2.5px solid var(--line)}
 .comments h2{margin:0 0 4px;font-size:22px}
